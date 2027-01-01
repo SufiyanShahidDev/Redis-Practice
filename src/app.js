@@ -1,30 +1,14 @@
 import express from 'express'
 import dotenv from 'dotenv'
 import productRoutes from './routes/productRoute.js';
-
-import { createClient } from "redis"
 import connectDB from './db/db.js';
 
 dotenv.config()
-
-
 
 const app = express()
 const PORT = process.env.PORT || 5500;
 app.use(express.json());    
 
-export const redisClient = createClient({
-    url: process.env.REDIS_URL
-});
-
-redisClient.on("error", (err) => {
-    console.error("Redis Error:", err);
-});
-
-(async () => {
-    await redisClient.connect();
-console.log("REDIS CONNECTED")
-})();
 
 
 app.get("/api/health", (req, res) => {
