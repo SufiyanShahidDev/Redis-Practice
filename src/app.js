@@ -1,9 +1,9 @@
 import express from 'express'
 import dotenv from 'dotenv'
-import connectDB from './db/db.js';
 import productRoutes from './routes/productRoute.js';
 
 import { createClient } from "redis"
+import connectDB from './db/db.js';
 
 dotenv.config()
 
